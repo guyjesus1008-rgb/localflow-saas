@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services Management | LocalFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e3e2e7",
+                        "surface-container-high": "#292a2e",
+                        "primary": "#f6be39",
+                        "surface-container": "#1e1f23",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-fixed-dim": "#f6be39",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "outline-variant": "#4f4634",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#121317",
+                        "primary-container": "#d4a017",
+                        "on-surface-variant": "#d3c5ae",
+                        "inverse-primary": "#795900",
+                        "surface-variant": "#343539",
+                        "inverse-surface": "#e3e2e7",
+                        "on-tertiary-container": "#003d7a",
+                        "on-tertiary-fixed-variant": "#00468b",
+                        "error-container": "#93000a",
+                        "on-primary": "#402d00",
+                        "tertiary-fixed-dim": "#a9c7ff",
+                        "tertiary": "#a9c7ff",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-bright": "#38393d",
+                        "primary-fixed": "#ffdfa0",
+                        "on-primary-container": "#503a00",
+                        "tertiary-fixed": "#d6e3ff",
+                        "surface-container-highest": "#343539",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-secondary": "#313030",
+                        "secondary-container": "#474746",
+                        "on-tertiary-fixed": "#001b3d",
+                        "tertiary-container": "#72a9ff",
+                        "surface-dim": "#121317",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-primary-fixed": "#261a00",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e3e2e7",
+                        "surface-tint": "#f6be39",
+                        "on-tertiary": "#003062",
+                        "outline": "#9b8f7a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "secondary": "#c8c6c5",
+                        "inverse-on-surface": "#2f3034",
+                        "on-secondary-container": "#b7b5b4",
+                        "secondary-fixed": "#e5e2e1",
+                        "background": "#121317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121317;
+            color: #e3e2e7;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            background-color: rgba(18, 19, 23, 0.8);
+        }
+        .tonal-card {
+            background-color: #1a1b1f;
+            border: 1px solid #2C2C2E;
+            transition: all 0.2s ease;
+        }
+        .tonal-card:hover {
+            background-color: #1e1f23;
+            border-color: #f6be39;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-inverse-surface w-64 z-50">
+<div class="p-6 flex flex-col gap-1">
+<h1 class="font-headline-md text-headline-md font-black text-primary dark:text-inverse-primary">LocalFlow</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Business Admin</p>
+</div>
+<div class="flex-1 px-4 mt-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-2xl font-bold scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="layers" style="font-variation-settings: 'FILL' 1;">layers</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="p-4 mt-auto space-y-2 border-t border-outline-variant">
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-2xl hover:opacity-90 transition-opacity">
+                Upgrade Plan
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary dark:text-on-secondary-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary dark:text-on-secondary-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop bg-surface dark:bg-surface-container-highest h-16 border-b border-outline-variant md:ml-64 md:w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Services</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="Business Owner Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbChqIKgdipXbE5HeuFNsLdLyxw4RDL1YP3SIYL3VQDMuD_IH6tW-6jakrJaTurYPdsvOLn1r4pflGURTipoZmq_hKYENSzPiP49QvfS_oSWs661KGy2O2tygsGkrS1qoSn-pLWkANPsGKqCOARaRJssucC0_I1YnyruqcqTKs6bBrPtB_g1c7BV_8EoZebLEJxaQ5Xm10YfMw_aBFhQzLDKYFU0MpP4hgu29m9Usz1fpk3bGfd2J0wVpH_34OAUFofpFwgjWq9Aft"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 p-margin-mobile md:p-margin-desktop min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div class="space-y-2">
+<h1 class="font-display text-display text-on-surface">Manage Your Menu</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Define your service offerings, set precise pricing, and manage durations to keep your business flowing efficiently.
+                    </p>
+</div>
+<button class="flex items-center justify-center gap-2 px-6 py-4 bg-primary text-on-primary font-bold rounded-3xl transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Service
+                </button>
+</div>
+<!-- Bento Grid Layout for Services -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Service Card: Haircut (Featured) -->
+<div class="md:col-span-8 tonal-card p-8 rounded-3xl flex flex-col md:flex-row gap-8 items-start">
+<div class="w-full md:w-48 h-48 rounded-2xl overflow-hidden flex-shrink-0 border border-outline-variant">
+<img alt="Haircut Service" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADDh2UrZZil6Jce7M9kk_qERqPkknNUfYEiiy30IAHE6Co7fkq1sP7SRkFqX_OBaM7GbQfVCXZI5bYox6hbT6iEvkHnMIsGMF9wQeQq_kHVjkT5_NOeIZzJ7b1quSBc4_R_FORQv1AoZp_pwF3mUvZS0v6-EHUg-SXW8_Rn1BZ7k4LiKC4kKfPs6umSaD7BOZ_kZePO7qGiVScrr70A4ohkHAT7EPAB8wkcGjAl2o5E_IbohtMf8zrMhUPC5YzEmK7AzrElXPJ4MKm"/>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<span class="px-3 py-1 bg-primary-container/20 text-primary font-label-md text-label-sm rounded-full border border-primary/30 mb-2 inline-block">Popular</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Signature Haircut</h3>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-primary">$45.00</p>
+<p class="font-label-md text-label-md text-on-surface-variant">45 mins</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            A precision haircut tailored to your face shape and hair type. Includes a consultation, invigorating shampoo, and professional styling with premium products.
+                        </p>
+<div class="flex gap-3 pt-4">
+<button class="px-6 py-2 bg-surface-container-highest text-on-surface font-bold rounded-2xl border border-outline-variant hover:border-primary transition-all">Edit</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Card: Statistics -->
+<div class="md:col-span-4 bg-surface-container border border-outline-variant p-8 rounded-3xl flex flex-col justify-between">
+<div class="space-y-2">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest">Service Health</h4>
+<p class="font-headline-md text-headline-md text-on-surface">Most Booked</p>
+</div>
+<div class="mt-8">
+<div class="flex items-end gap-2 h-32">
+<div class="flex-1 bg-primary/20 rounded-t-2xl h-1/2"></div>
+<div class="flex-1 bg-primary/40 rounded-t-2xl h-3/4"></div>
+<div class="flex-1 bg-primary rounded-t-2xl h-full"></div>
+<div class="flex-1 bg-primary/60 rounded-t-2xl h-2/3"></div>
+<div class="flex-1 bg-primary/30 rounded-t-2xl h-1/3"></div>
+</div>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'wght' 700">trending_up</span>
+                            +12% from last month
+                        </p>
+</div>
+</div>
+<!-- Service Grid Items -->
+<!-- Beard Trim -->
+<div class="md:col-span-4 tonal-card p-6 rounded-3xl flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="content_cut">content_cut</span>
+</div>
+<div class="text-right">
+<p class="font-label-md text-headline-md text-primary">$30</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">30 mins</p>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Beard Sculpting</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 line-clamp-2">Detailed beard shaping with hot towel treatment and straight razor finish.</p>
+</div>
+<div class="flex gap-2 mt-auto pt-4 border-t border-outline-variant/30">
+<button class="flex-1 py-2 bg-surface-container-highest text-on-surface font-bold rounded-2xl border border-outline-variant">Edit</button>
+<button class="px-3 py-2 text-on-surface-variant rounded-2xl hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<!-- Scalp Treatment -->
+<div class="md:col-span-4 tonal-card p-6 rounded-3xl flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="spa">spa</span>
+</div>
+<div class="text-right">
+<p class="font-label-md text-headline-md text-primary">$25</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">20 mins</p>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Scalp Detox</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 line-clamp-2">Exfoliating treatment to remove buildup and promote healthy hair growth.</p>
+</div>
+<div class="flex gap-2 mt-auto pt-4 border-t border-outline-variant/30">
+<button class="flex-1 py-2 bg-surface-container-highest text-on-surface font-bold rounded-2xl border border-outline-variant">Edit</button>
+<button class="px-3 py-2 text-on-surface-variant rounded-2xl hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<!-- Coloring -->
+<div class="md:col-span-4 tonal-card p-6 rounded-3xl flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+</div>
+<div class="text-right">
+<p class="font-label-md text-headline-md text-primary">$85+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">90 mins</p>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Grey Blending</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 line-clamp-2">Subtle color treatment for a natural, distinguished look. Professional application.</p>
+</div>
+<div class="flex gap-2 mt-auto pt-4 border-t border-outline-variant/30">
+<button class="flex-1 py-2 bg-surface-container-highest text-on-surface font-bold rounded-2xl border border-outline-variant">Edit</button>
+<button class="px-3 py-2 text-on-surface-variant rounded-2xl hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface dark:bg-surface-container-highest border-t border-outline-variant shadow-md">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-on-surface-variant active:bg-surface-container-high rounded-2xl transition-colors p-1" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-on-surface-variant active:bg-surface-container-high rounded-2xl transition-colors p-1" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold scale-90 duration-100 p-1" href="#">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-on-surface-variant active:bg-surface-container-high rounded-2xl transition-colors p-1" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="md:ml-64 w-full py-8 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant">
+<p class="font-body-md text-body-md text-secondary dark:text-on-secondary-container">© 2024 LocalFlow SaaS. All rights reserved.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="font-body-md text-body-md text-secondary dark:text-on-secondary-container hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-secondary dark:text-on-secondary-container hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-secondary dark:text-on-secondary-container hover:text-primary transition-colors duration-200" href="#">Contact Support</a>
+</div>
+</footer>
+</body></html>

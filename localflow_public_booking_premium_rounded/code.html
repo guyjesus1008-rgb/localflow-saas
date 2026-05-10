@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalFlow - Agendamento Público (Next.js/React)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#292a2e",
+                        "on-primary": "#402d00",
+                        "primary": "#f6be39",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#f6be39",
+                        "primary-fixed": "#ffdfa0",
+                        "on-surface": "#e3e2e7",
+                        "tertiary-fixed": "#d6e3ff",
+                        "secondary-container": "#474746",
+                        "on-tertiary": "#003062",
+                        "inverse-surface": "#e3e2e7",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#1a1b1f",
+                        "on-tertiary-fixed-variant": "#00468b",
+                        "inverse-on-surface": "#2f3034",
+                        "surface-container": "#1e1f23",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-secondary-fixed-variant": "#474746",
+                        "tertiary-fixed-dim": "#a9c7ff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container-lowest": "#0d0e12",
+                        "surface-variant": "#343539",
+                        "outline-variant": "#4f4634",
+                        "secondary": "#c8c6c5",
+                        "on-tertiary-container": "#003d7a",
+                        "on-secondary": "#313030",
+                        "surface-bright": "#38393d",
+                        "surface-dim": "#121317",
+                        "on-primary-container": "#503a00",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface": "#121317",
+                        "on-primary-fixed": "#261a00",
+                        "on-secondary-container": "#b7b5b4",
+                        "primary-container": "#d4a017",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#001b3d",
+                        "on-background": "#e3e2e7",
+                        "background": "#121317",
+                        "surface-container-highest": "#343539",
+                        "tertiary": "#a9c7ff",
+                        "tertiary-container": "#72a9ff",
+                        "outline": "#9b8f7a",
+                        "on-surface-variant": "#d3c5ae",
+                        "surface-tint": "#f6be39",
+                        "inverse-primary": "#795900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined[data-weight="fill"] { font-variation-settings: 'FILL' 1; }
+        @keyframes slide-up-fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up-fade { animation: slide-up-fade 0.5s ease-out forwards; }
+        @keyframes pop-in {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .scroll-smooth-x { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased md:flex md:justify-center">
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const SERVICES = [
+            { id: 1, name: 'Corte Clássico', duration: '45 min', price: 35 },
+            { id: 2, name: 'Aparar Barba', duration: '30 min', price: 20 },
+            { id: 3, name: 'Combo Corte & Barba', duration: '1 hr 15 min', price: 50 }
+        ];
+
+        const DATES = [
+            { day: 'Seg', date: '16' },
+            { day: 'Ter', date: '17' },
+            { day: 'Qua', date: '18' },
+            { day: 'Qui', date: '19' },
+            { day: 'Sex', date: '20' }
+        ];
+
+        const TIME_SLOTS = [
+            { time: '09:00 AM', available: true },
+            { time: '10:00 AM', available: true },
+            { time: '11:00 AM', available: false },
+            { time: '01:00 PM', available: true },
+            { time: '02:00 PM', available: true },
+            { time: '03:30 PM', available: true },
+            { time: '04:30 PM', available: true },
+            { time: '05:30 PM', available: true },
+            { time: '06:30 PM', available: true }
+        ];
+
+        const BookingPage = () => {
+            const [selectedService, setSelectedService] = useState(SERVICES[0]);
+            const [selectedDate, setSelectedDate] = useState(DATES[1]);
+            const [selectedTime, setSelectedTime] = useState('10:00 AM');
+            const [formData, setFormData] = useState({ name: '', phone: '', notes: '' });
+
+            const handleFormChange = (e) => {
+                setFormData({ ...formData, [e.target.id]: e.target.value });
+            };
+
+            const handleSubmit = () => {
+                alert(`Agendamento realizado para ${formData.name} em ${selectedDate.date} de Outubro às ${selectedTime}`);
+            };
+
+            return (
+                <div className="w-full max-w-md bg-surface min-h-screen relative shadow-sm border-x border-outline-variant pb-32">
+                    {/* Header */}
+                    <header className="px-margin-mobile pt-8 pb-6 bg-surface-container-lowest border-b border-outline-variant flex items-center gap-4">
+                        <img 
+                            alt="Barbearia do João" 
+                            className="w-16 h-16 rounded-3xl border-2 border-surface-container-high object-cover shadow-sm" 
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM5QhCJS8_Kmpuys-BKZij_7j2W5_TiT-hED-P-lpsTdO_ZU_PKELGH5uOnmBlJLcQ2jVPsKVGi-dZHpCasFHIdcwG9s9f2FLNyqvbafvzUod1ZJ9UZqTZH1XcpyDjrpnziOIETCXDHxiecWpn4kedRIGPt0Q7A_V7xNE1XbLrv55K8WvWQfW1F791V6b79VMELjP-1UK0PqZXQB90uZF2Gptdzsuu7kH730jRxiAOD0y5hgQalxHt6k2d0ezM4EVesphB8QaFdiHR"
+                        />
+                        <div>
+                            <h1 className="font-headline-md text-headline-md text-on-surface">Barbearia do João</h1>
+                            <p className="font-body-md text-body-md text-secondary flex items-center gap-1 mt-1">
+                                <span className="material-symbols-outlined text-[16px]">location_on</span>
+                                Avenida Central, 45
+                            </p>
+                            <div className="flex items-center gap-1 mt-1 text-on-surface-variant font-label-md text-label-md">
+                                <span className="material-symbols-outlined text-[14px] text-primary" data-weight="fill">star</span>
+                                <span>4.9 (120 avaliações)</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Step 1: Select Service */}
+                    <section className="mt-6">
+                        <h2 className="font-headline-md text-headline-md px-margin-mobile text-on-surface mb-4">1. Selecione o Serviço</h2>
+                        <div className="px-margin-mobile flex flex-col gap-3">
+                            {SERVICES.map((service) => (
+                                <div 
+                                    key={service.id}
+                                    onClick={() => setSelectedService(service)}
+                                    className={`relative border-2 rounded-3xl p-5 flex justify-between items-center cursor-pointer transition-all active:scale-[0.98] duration-200 ${
+                                        selectedService.id === service.id 
+                                        ? 'border-primary bg-surface-container-high shadow-lg' 
+                                        : 'border-outline-variant bg-surface-container-lowest hover:border-outline'
+                                    }`}
+                                >
+                                    <div>
+                                        <h3 className="font-headline-md text-body-lg font-semibold text-on-surface">{service.name}</h3>
+                                        <p className="font-body-md text-body-md text-secondary mt-1 flex items-center gap-1">
+                                            <span className="material-symbols-outlined text-[16px]">schedule</span> {service.duration}
+                                        </p>
+                                    </div>
+                                    <div className="flex flex-col items-end">
+                                        <span className={`font-headline-md text-headline-md ${selectedService.id === service.id ? 'text-primary' : 'text-on-surface'}`}>
+                                            ${service.price}
+                                        </span>
+                                        <div className={`mt-2 w-6 h-6 rounded-full flex items-center justify-center transition-all ${
+                                            selectedService.id === service.id 
+                                            ? 'bg-primary' 
+                                            : 'border-2 border-outline-variant'
+                                        }`}>
+                                            {selectedService.id === service.id && <span className="material-symbols-outlined text-on-primary text-[16px] animate-pop-in">check</span>}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Step 2: Date & Time */}
+                    <section className="mt-8">
+                        <div className="px-margin-mobile flex justify-between items-end mb-4">
+                            <h2 className="font-headline-md text-headline-md text-on-surface">2. Selecione o Horário</h2>
+                            <span className="font-label-md text-label-md text-primary font-semibold">Outubro 2023</span>
+                        </div>
+                        
+                        {/* Horizontal Date Scroller */}
+                        <div className="flex overflow-x-auto gap-3 px-margin-mobile pb-2 no-scrollbar scroll-smooth-x">
+                            {DATES.map((item, idx) => (
+                                <div 
+                                    key={idx}
+                                    onClick={() => setSelectedDate(item)}
+                                    className={`flex-shrink-0 w-16 h-[72px] flex flex-col items-center justify-center rounded-3xl border transition-all duration-200 active:scale-90 ${
+                                        selectedDate.date === item.date 
+                                        ? 'border-2 border-primary bg-primary text-on-primary shadow-lg' 
+                                        : 'border-outline-variant bg-surface-container-lowest'
+                                    }`}
+                                >
+                                    <span className={`font-label-sm text-label-sm uppercase tracking-wider ${selectedDate.date === item.date ? 'text-on-primary/80' : 'text-secondary'}`}>{item.day}</span>
+                                    <span className={`font-headline-md text-headline-md ${selectedDate.date === item.date ? 'text-on-primary' : 'text-on-surface'}`}>{item.date}</span>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Time Slots Grid */}
+                        <div className="grid grid-cols-3 gap-3 px-margin-mobile mt-4">
+                            {TIME_SLOTS.map((slot, idx) => (
+                                <div 
+                                    key={idx}
+                                    onClick={() => slot.available && setSelectedTime(slot.time)}
+                                    className={`py-3.5 rounded-2xl border text-center font-label-md text-label-md transition-all active:scale-95 duration-200 ${
+                                        !slot.available 
+                                        ? 'border-dashed border-outline-variant text-outline bg-surface-container-low opacity-60 cursor-not-allowed' 
+                                        : selectedTime === slot.time 
+                                            ? 'border-2 border-primary bg-surface-container-high text-primary font-bold shadow-md'
+                                            : 'border-outline-variant text-on-surface bg-surface-container-lowest cursor-pointer hover:border-primary'
+                                    }`}
+                                >
+                                    {slot.time}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Step 3: Your Details */}
+                    <section className="mt-8 mb-12">
+                        <h2 className="font-headline-md text-headline-md px-margin-mobile text-on-surface mb-4">3. Seus Dados</h2>
+                        <div className="px-margin-mobile flex flex-col gap-4">
+                            <div className="flex flex-col gap-2">
+                                <label className="font-label-md text-label-md text-on-surface-variant ml-1" htmlFor="name">Nome Completo</label>
+                                <input 
+                                    className="w-full border-2 border-outline-variant rounded-2xl px-5 py-4 font-body-md text-body-md bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary focus:ring-0 transition-all placeholder:text-outline" 
+                                    id="name" 
+                                    placeholder="João Silva" 
+                                    type="text"
+                                    value={formData.name}
+                                    onChange={handleFormChange}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label className="font-label-md text-label-md text-on-surface-variant ml-1" htmlFor="phone">Telefone</label>
+                                <input 
+                                    className="w-full border-2 border-outline-variant rounded-2xl px-5 py-4 font-body-md text-body-md bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary focus:ring-0 transition-all placeholder:text-outline" 
+                                    id="phone" 
+                                    placeholder="(11) 99999-9999" 
+                                    type="tel"
+                                    value={formData.phone}
+                                    onChange={handleFormChange}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label className="font-label-md text-label-md text-on-surface-variant ml-1" htmlFor="notes">Notas (Opcional)</label>
+                                <textarea 
+                                    className="w-full border-2 border-outline-variant rounded-2xl px-5 py-4 font-body-md text-body-md bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary focus:ring-0 transition-all placeholder:text-outline resize-none" 
+                                    id="notes" 
+                                    placeholder="Algum pedido especial?" 
+                                    rows="2"
+                                    value={formData.notes}
+                                    onChange={handleFormChange}
+                                ></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Sticky Bottom CTA */}
+                    <div className="fixed bottom-0 left-0 w-full md:absolute md:bottom-0 md:left-auto md:w-full bg-surface-container-lowest border-t border-outline-variant p-5 px-margin-mobile shadow-[0_-8px_24px_rgba(0,0,0,0.2)] z-50 flex justify-between items-center pb-safe animate-slide-up-fade">
+                        <div className="flex flex-col">
+                            <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Total</span>
+                            <span className="font-headline-lg text-headline-lg font-bold text-on-surface">${selectedService.price}.00</span>
+                        </div>
+                        <button 
+                            onClick={handleSubmit}
+                            disabled={!formData.name || !formData.phone}
+                            className={`bg-primary text-on-primary px-8 py-4 rounded-3xl font-label-md text-[15px] font-bold hover:brightness-110 active:scale-95 transition-all shadow-xl flex items-center gap-3 ${(!formData.name || !formData.phone) ? 'opacity-40 grayscale cursor-not-allowed' : ''}`}
+                        >
+                            Reservar Agora
+                            <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<BookingPage />);
+    </script>
+</body></html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalFlow - Dashboard (Next.js/React)</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- React & Babel for Demo Simulation -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<!-- Tailwind Config from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#292a2e",
+                    "outline-variant": "#4f4634",
+                    "on-primary-fixed-variant": "#5c4300",
+                    "background": "#121317",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary-container": "#72a9ff",
+                    "on-secondary": "#313030",
+                    "on-surface": "#e3e2e7",
+                    "surface-container-highest": "#343539",
+                    "secondary-container": "#474746",
+                    "surface-container": "#1e1f23",
+                    "tertiary-fixed-dim": "#a9c7ff",
+                    "error-container": "#93000a",
+                    "tertiary": "#a9c7ff",
+                    "surface-container-lowest": "#0d0e12",
+                    "inverse-on-surface": "#2f3034",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline": "#9b8f7a",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#121317",
+                    "primary-fixed": "#ffdfa0",
+                    "on-primary": "#402d00",
+                    "secondary": "#c8c6c5",
+                    "on-surface-variant": "#d3c5ae",
+                    "on-tertiary-fixed-variant": "#00468b",
+                    "on-background": "#e3e2e7",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container-low": "#1a1b1f",
+                    "surface-tint": "#f6be39",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-tertiary-container": "#003d7a",
+                    "on-tertiary-fixed": "#001b3d",
+                    "inverse-primary": "#795900",
+                    "on-tertiary": "#003062",
+                    "on-primary-container": "#503a00",
+                    "surface-bright": "#38393d",
+                    "primary-fixed-dim": "#f6be39",
+                    "primary": "#f6be39",
+                    "inverse-surface": "#e3e2e7",
+                    "on-primary-fixed": "#261a00",
+                    "on-error": "#690005",
+                    "primary-container": "#d4a017",
+                    "surface-variant": "#343539",
+                    "tertiary-fixed": "#d6e3ff",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "surface": "#121317"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen">
+<div id="root"></div>
+<script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Reusable Components ---
+
+        const SideNavBar = ({ activeTab, setActiveTab }) => {
+            const menuItems = [
+                { id: 'dashboard', label: 'Painel', icon: 'dashboard' },
+                { id: 'calendar', label: 'Calendário', icon: 'calendar_month' },
+                { id: 'customers', label: 'Clientes', icon: 'group' },
+                { id: 'services', label: 'Serviços', icon: 'layers' },
+                { id: 'settings', label: 'Configurações', icon: 'settings' },
+            ];
+
+            return (
+                <nav className="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 bg-surface-container-low border-r border-outline-variant z-40">
+                    <div className="p-6">
+                        <h1 className="font-headline-md text-headline-md font-black text-primary">LocalFlow</h1>
+                        <p className="font-label-md text-label-md text-secondary mt-1">Admin. de Negócio</p>
+                    </div>
+                    <div className="flex-1 px-4 py-2 space-y-1">
+                        {menuItems.map((item) => (
+                            <button
+                                key={item.id}
+                                onClick={() => setActiveTab(item.id)}
+                                className={`flex items-center space-x-3 px-4 py-3 w-full rounded-2xl transition-all duration-200 ${
+                                    activeTab === item.id 
+                                    ? 'bg-primary-container text-on-primary-container font-bold scale-[0.98]' 
+                                    : 'text-on-surface-variant hover:bg-surface-container-highest'
+                                }`}
+                            >
+                                <span className="material-symbols-outlined" style={{ fontVariationSettings: activeTab === item.id ? "'FILL' 1" : "'FILL' 0" }}>
+                                    {item.icon}
+                                </span>
+                                <span className="font-label-md text-label-md">{item.label}</span>
+                            </button>
+                        ))}
+                    </div>
+                    <div className="p-4 border-t border-outline-variant">
+                        <button className="w-full py-3 bg-surface border border-outline-variant rounded-2xl font-label-md text-label-md text-on-surface hover:bg-surface-container-highest transition-all duration-200 mb-4 active:scale-95">
+                            Atualizar Plano
+                        </button>
+                        <div className="space-y-1">
+                            <button className="flex items-center space-x-3 px-4 py-3 w-full text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-2xl duration-200">
+                                <span className="material-symbols-outlined">contact_support</span>
+                                <span className="font-label-md text-label-md">Suporte</span>
+                            </button>
+                            <button className="flex items-center space-x-3 px-4 py-3 w-full text-on-surface-variant hover:bg-surface-container-highest transition-all rounded-2xl duration-200">
+                                <span className="material-symbols-outlined">logout</span>
+                                <span className="font-label-md text-label-md">Sair</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const BottomNavBar = ({ activeTab, setActiveTab }) => (
+            <nav className="md:hidden fixed bottom-4 left-4 right-4 z-50 flex justify-around items-center px-4 py-2 bg-surface/95 backdrop-blur-md border border-outline-variant shadow-lg rounded-3xl">
+                {[
+                    { id: 'dashboard', label: 'Início', icon: 'home' },
+                    { id: 'calendar', label: 'Agenda', icon: 'event_note' },
+                    { id: 'bookings', label: 'Reservas', icon: 'history' },
+                    { id: 'profile', label: 'Perfil', icon: 'person' },
+                ].map((item) => (
+                    <button 
+                        key={item.id}
+                        onClick={() => setActiveTab(item.id)}
+                        className={`flex flex-col items-center justify-center p-2 transition-all duration-200 ${activeTab === item.id ? 'text-primary font-bold scale-95' : 'text-secondary active:bg-surface-container-high rounded-2xl'}`}
+                    >
+                        <span className="material-symbols-outlined" style={{ fontVariationSettings: activeTab === item.id ? "'FILL' 1" : "'FILL' 0" }}>{item.icon}</span>
+                        <span className="font-label-md text-label-md mt-1">{item.label}</span>
+                    </button>
+                ))}
+            </nav>
+        );
+
+        const TopNavBar = () => (
+            <header className="sticky top-0 z-30 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20 bg-surface border-b border-outline-variant">
+                <div className="flex items-center">
+                    <div className="relative hidden sm:block">
+                        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary">search</span>
+                        <input className="pl-11 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-2xl text-body-md focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none w-72 transition-all" placeholder="Pesquisar..." type="text"/>
+                    </div>
+                    <span className="md:hidden font-headline-md text-headline-md font-bold text-primary">LocalFlow</span>
+                </div>
+                <div className="flex items-center space-x-4">
+                    <button className="hidden md:flex items-center justify-center px-6 py-2.5 bg-primary text-on-primary rounded-2xl font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 hover:shadow-lg duration-200">
+                        <span className="material-symbols-outlined mr-2 text-[20px]">add</span>
+                        Novo Agendamento
+                    </button>
+                    <div className="flex space-x-2 text-secondary">
+                        <button className="p-2.5 hover:bg-surface-container-highest rounded-2xl transition-colors">
+                            <span className="material-symbols-outlined">notifications</span>
+                        </button>
+                        <button className="p-2.5 hover:bg-surface-container-highest rounded-2xl transition-colors hidden sm:block">
+                            <span className="material-symbols-outlined">help</span>
+                        </button>
+                    </div>
+                    <div className="h-10 w-10 rounded-2xl bg-surface-variant border border-outline-variant overflow-hidden flex items-center justify-center">
+                        <img alt="Perfil" className="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFbKvqve5p0YtuSazH_P6af0j3fcgNgKMm4A-yTbu2kQkdUPQ2forkLHqLge8eNwZLiaH7i_lCOvLJq5LVNBe_vyKFxOek44_icJe92l1ClLAv0YZ34KFYcp7cbKLbKo6KZL4l1-BOFZv3tzyrSJsPtCNlzDWhFSN0MsSWeYG82uxZBCsKy75BK4c1-ccf5bx5uvxwuHDkpGVsb-DlKsWVxetrWlk_n8ZFxECc3q684v5BSg65jQkJsx1k4z2FeZcv1FjTFNImoqbH"/>
+                    </div>
+                </div>
+            </header>
+        );
+
+        const MetricCard = ({ title, value, icon, trend, trendValue, trendLabel }) => (
+            <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 shadow-sm flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] hover:bg-surface-container-low hover:border-primary/30 cursor-default">
+                <div className="flex justify-between items-start mb-6">
+                    <span className="font-label-md text-label-md text-secondary uppercase tracking-wider">{title}</span>
+                    <div className="p-3 bg-surface-container-low rounded-2xl text-primary">
+                        <span className="material-symbols-outlined">{icon}</span>
+                    </div>
+                </div>
+                <div>
+                    <span className="font-display text-display text-on-surface">{value}</span>
+                    <p className="font-body-md text-body-md text-secondary mt-2 flex items-center">
+                        {trend && <span className={`${trend === 'up' ? 'text-emerald-400' : 'text-secondary'} mr-1.5 text-xs font-bold`}>{trend === 'up' ? '↑' : '-'} {trendValue}</span>}
+                        {trendLabel}
+                    </p>
+                </div>
+            </div>
+        );
+
+        const AppointmentItem = ({ time, duration, initials, name, service, status, statusClass, staggerClass }) => (
+            <div className={`p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-surface-container-low transition-all group animate-fade-in mx-3 my-2 rounded-2xl ${staggerClass}`}>
+                <div className="flex items-start sm:items-center space-x-5 mb-3 sm:mb-0">
+                    <div className="w-16 text-right shrink-0">
+                        <span className="font-label-md text-label-md text-on-surface block font-bold">{time}</span>
+                        <span className="text-xs text-secondary">{duration}</span>
+                    </div>
+                    <div className="h-12 w-12 rounded-2xl bg-surface-variant border border-outline-variant overflow-hidden shrink-0 hidden sm:block">
+                        <span className="w-full h-full flex items-center justify-center font-bold text-secondary text-sm">{initials}</span>
+                    </div>
+                    <div>
+                        <p className="font-body-lg text-body-lg font-bold text-on-surface">{name}</p>
+                        <p className="font-body-md text-body-md text-secondary">{service}</p>
+                    </div>
+                </div>
+                <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-5 pl-20 sm:pl-0">
+                    <span className={`px-4 py-1.5 rounded-full text-xs font-bold border ${statusClass}`}>
+                        {status}
+                    </span>
+                    <button className="text-secondary opacity-0 group-hover:opacity-100 transition-opacity p-2.5 hover:bg-surface-variant rounded-2xl">
+                        <span className="material-symbols-outlined text-[20px]">more_vert</span>
+                    </button>
+                </div>
+            </div>
+        );
+
+        // --- Main App Component ---
+
+        const Dashboard = () => {
+            const [activeTab, setActiveTab] = useState('dashboard');
+            const [metrics, setMetrics] = useState({
+                bookings: 12,
+                revenue: '$2.450',
+                customers: 148
+            });
+
+            const appointments = [
+                { time: '09:00 AM', duration: '45 min', initials: 'JS', name: 'Jane Smith', service: 'Consultoria Inicial', status: 'Confirmado', statusClass: 'bg-emerald-900/30 text-emerald-400 border-emerald-800', stagger: 'stagger-1' },
+                { time: '10:30 AM', duration: '60 min', initials: 'MR', name: 'Michael Ross', service: 'Sessão de Acompanhamento', status: 'Em Progresso', statusClass: 'bg-blue-900/30 text-blue-400 border-blue-800', stagger: 'stagger-2' },
+                { time: '01:00 PM', duration: '30 min', initials: 'AL', name: 'Amanda Lee', service: 'Check-in Rápido', status: 'Pendente', statusClass: 'bg-amber-900/30 text-amber-400 border-amber-800', stagger: 'stagger-3' },
+                { time: '02:30 PM', duration: '45 min', initials: 'DK', name: 'David Kim', service: 'Consulta Geral', status: 'Confirmado', statusClass: 'bg-emerald-900/30 text-emerald-400 border-emerald-800', stagger: 'stagger-4' },
+                { time: '04:00 PM', duration: '60 min', initials: 'SJ', name: 'Sarah Jenkins', service: 'Revisão Mensal', status: 'Pendente', statusClass: 'bg-amber-900/30 text-amber-400 border-amber-800', stagger: 'stagger-5' },
+            ];
+
+            return (
+                <div className="flex">
+                    <SideNavBar activeTab={activeTab} setActiveTab={setActiveTab} />
+                    <BottomNavBar activeTab={activeTab} setActiveTab={setActiveTab} />
+                    
+                    <div className="flex-1 flex flex-col md:ml-64 w-full min-h-screen">
+                        <TopNavBar />
+                        
+                        <main className="flex-1 p-margin-mobile md:p-margin-desktop pb-32 md:pb-margin-desktop overflow-y-auto bg-background">
+                            <div className="max-w-container-max mx-auto">
+                                <div className="mb-10">
+                                    <h2 className="font-headline-lg text-headline-lg text-on-background">Visão Geral</h2>
+                                    <p className="font-body-md text-body-md text-secondary mt-2">Veja o que está acontecendo no seu negócio hoje.</p>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-10">
+                                    <MetricCard 
+                                        title="Agendamentos de Hoje" 
+                                        value={metrics.bookings} 
+                                        icon="event_available" 
+                                        trend="up" 
+                                        trendValue="2" 
+                                        trendLabel="em relação a ontem" 
+                                    />
+                                    <MetricCard 
+                                        title="Receita Semanal" 
+                                        value={metrics.revenue} 
+                                        icon="payments" 
+                                        trend="up" 
+                                        trendValue="15%" 
+                                        trendLabel="vs semana passada" 
+                                    />
+                                    <MetricCard 
+                                        title="Clientes Ativos" 
+                                        value={metrics.customers} 
+                                        icon="groups" 
+                                        trend="steady" 
+                                        trendValue="" 
+                                        trendLabel="crescimento constante" 
+                                    />
+                                </div>
+
+                                <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl shadow-sm overflow-hidden">
+                                    <div className="p-8 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+                                        <h3 className="font-headline-md text-headline-md text-on-surface">Agenda de Hoje</h3>
+                                        <button className="font-label-md text-label-md text-primary hover:underline px-4 py-2 rounded-2xl transition-colors hover:bg-primary/10 font-bold">Ver Calendário</button>
+                                    </div>
+                                    <div className="py-4">
+                                        {appointments.map((apt, idx) => (
+                                            <AppointmentItem key={idx} {...apt} staggerClass={apt.stagger} />
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Dashboard />);
+    </script>
+</body></html>

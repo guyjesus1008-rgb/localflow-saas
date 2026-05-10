@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalFlow - Gestão de Agenda (Next.js/React)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#292a2e",
+                    "outline-variant": "#4f4634",
+                    "on-primary-fixed-variant": "#5c4300",
+                    "background": "#121317",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary-container": "#72a9ff",
+                    "on-secondary": "#313030",
+                    "on-surface": "#e3e2e7",
+                    "surface-container-highest": "#343539",
+                    "secondary-container": "#474746",
+                    "surface-container": "#1e1f23",
+                    "tertiary-fixed-dim": "#a9c7ff",
+                    "error-container": "#93000a",
+                    "tertiary": "#a9c7ff",
+                    "surface-container-lowest": "#0d0e12",
+                    "inverse-on-surface": "#2f3034",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline": "#9b8f7a",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#121317",
+                    "primary-fixed": "#ffdfa0",
+                    "on-primary": "#402d00",
+                    "secondary": "#c8c6c5",
+                    "on-surface-variant": "#d3c5ae",
+                    "on-tertiary-fixed-variant": "#00468b",
+                    "on-background": "#e3e2e7",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container-low": "#1a1b1f",
+                    "surface-tint": "#f6be39",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-tertiary-container": "#003d7a",
+                    "on-tertiary-fixed": "#001b3d",
+                    "inverse-primary": "#795900",
+                    "on-tertiary": "#003062",
+                    "on-primary-container": "#503a00",
+                    "surface-bright": "#38393d",
+                    "primary-fixed-dim": "#f6be39",
+                    "primary": "#f6be39",
+                    "inverse-surface": "#e3e2e7",
+                    "on-primary-fixed": "#261a00",
+                    "on-error": "#690005",
+                    "primary-container": "#d4a017",
+                    "surface-variant": "#343539",
+                    "tertiary-fixed": "#d6e3ff",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "surface": "#121317"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "1.25rem",
+                    "xl": "1.5rem",
+                    "2xl": "1.75rem",
+                    "3xl": "2.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-in-right {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .transition-all-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg text-body-lg m-0 p-0 antialiased h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-inverse-surface w-64 z-40">
+<div class="p-6 flex items-center space-x-3 mb-6">
+<div class="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-on-primary font-bold">L</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary dark:text-inverse-primary">LocalFlow</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Admin de Negócios</p>
+</div>
+</div>
+<div class="flex-1 px-4 space-y-2 overflow-y-auto">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Painel</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-2xl bg-primary-container text-on-primary-container font-bold scale-95 duration-150 transition-all" href="#">
+<span class="material-symbols-outlined fill">calendar_month</span>
+<span class="font-label-md text-label-md">Agenda</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Clientes</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-label-md text-label-md">Serviços</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Configurações</span>
+</a>
+</div>
+<div class="p-4 mt-auto border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-2xl mb-4 hover:bg-surface-tint transition-colors">
+            Atualizar Plano
+        </button>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-2xl text-on-surface-variant hover:bg-surface-container-highest transition-all mb-1" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Suporte</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-2xl text-on-surface-variant hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sair</span>
+</a>
+</div>
+</nav>
+<!-- Main Container -->
+<div class="flex-1 flex flex-col md:ml-64 w-full h-full">
+<!-- Desktop Header -->
+<header class="hidden md:flex sticky top-0 z-50 justify-between items-center w-full px-margin-desktop bg-surface dark:bg-surface-container-highest h-16 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-2xl text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim transition-all" placeholder="Buscar agendamentos, clientes..." type="text"/>
+</div>
+</div>
+<div class="flex space-x-6 h-full items-center">
+<a class="h-full flex items-center text-secondary dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed-dim transition-colors font-body-lg text-body-lg" href="#">Painel</a>
+<a class="h-full flex items-center text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 opacity-80 transition-opacity font-body-lg text-body-lg" href="#">Agenda</a>
+<a class="h-full flex items-center text-secondary dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed-dim transition-colors font-body-lg text-body-lg" href="#">Clientes</a>
+<a class="h-full flex items-center text-secondary dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-fixed-dim transition-colors font-body-lg text-body-lg" href="#">Configurações</a>
+</div>
+<div class="flex items-center space-x-4 w-1/3 justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-full hover:bg-surface-tint transition-colors">
+                Novo Agendamento
+            </button>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Perfil" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdtOV9nXpjwql0AmNvH48QU2f6sEd_h8vwfcOB8FSCl1D_zy42BBozMMPzChDDqDZdxivGWuzf9Ht0FksMTuUhm74Dg7zrq_T-yP5kmn2jHh6do-YII_39C85MQ9Tf5qm3fsImm_UGkFU0gNXXVF7TkkEC7heSDXpI_8shzgRzz22_c7TA8w74ndLLihOMebNRa5Ca2gDaf2zFVm18Z1hWE5Wp-3hGuwOaOu5-ejSznkHBcTY5cC1LnL49crHxaJbfW1k9BHuPWcP3"/>
+</div>
+</div>
+</header>
+<!-- Mobile Header -->
+<header class="md:hidden sticky top-0 z-50 flex justify-between items-center w-full px-4 bg-surface h-16 border-b border-outline-variant shadow-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Agenda</h1>
+<div class="flex items-center space-x-3">
+<button class="text-secondary"><span class="material-symbols-outlined">search</span></button>
+<button class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-4 md:p-gutter bg-background">
+<div class="max-w-container-max mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Gerenciar Agenda</h2>
+<p class="text-secondary font-body-md text-body-md mt-1">Revise e gerencie os próximos agendamentos e detalhes dos clientes.</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-5 py-2 rounded-full border border-primary text-primary bg-inverse-on-surface font-label-md text-label-md">Todos</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant text-on-surface bg-surface font-label-md text-label-md">Pendentes</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant text-on-surface bg-surface font-label-md text-label-md">Confirmados</button>
+<div class="h-6 w-px bg-outline-variant mx-2 hidden sm:block"></div>
+<div class="relative hidden sm:block">
+<select class="pl-4 pr-10 py-2 bg-surface border border-outline-variant rounded-full text-body-md appearance-none cursor-pointer focus:ring-primary focus:border-primary">
+<option>Hoje</option>
+<option>Esta Semana</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary text-sm pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Schedule List Component -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-on-surface">Hoje, 24 de Out</h3>
+<span class="text-secondary font-label-md text-label-md bg-surface-container px-4 py-1 rounded-full">4 Agendamentos</span>
+</div>
+<div class="space-y-4">
+<!-- Appointment Item (Confirmed) -->
+<div class="relative bg-surface rounded-3xl border border-outline-variant p-6 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary hover:bg-surface-container-low transition-all-custom animate-fade-in-up overflow-hidden" style="animation-delay: 0.1s;">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-primary"></div>
+<div class="flex-shrink-0 w-16 text-center">
+<div class="font-headline-md text-headline-md text-on-surface">09:00</div>
+<div class="font-label-md text-label-md text-secondary uppercase">AM</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Limpeza Profunda</h4>
+<span class="inline-flex items-center px-4 py-1 rounded-full text-xs font-semibold bg-inverse-on-surface text-primary border border-primary-fixed-dim">Confirmado</span>
+</div>
+<div class="flex items-center text-secondary font-body-md text-body-md space-x-4">
+<div class="flex items-center space-x-1"><span class="material-symbols-outlined text-[18px]">person</span><span>Sarah Jenkins</span></div>
+<div class="flex items-center space-x-1"><span class="material-symbols-outlined text-[18px]">schedule</span><span>2 hrs</span></div>
+</div>
+</div>
+</div>
+<!-- Appointment Item (Pending) -->
+<div class="relative bg-surface rounded-3xl border border-outline-variant p-6 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary hover:bg-surface-container-low transition-all-custom animate-fade-in-up overflow-hidden" style="animation-delay: 0.2s;">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-tertiary-container"></div>
+<div class="flex-shrink-0 w-16 text-center">
+<div class="font-headline-md text-headline-md text-on-surface">11:30</div>
+<div class="font-label-md text-label-md text-secondary uppercase">AM</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Consulta Padrão</h4>
+<span class="inline-flex items-center px-4 py-1 rounded-full text-xs font-semibold bg-surface-container text-tertiary-container border border-outline-variant">Pendente</span>
+</div>
+<div class="flex items-center text-secondary font-body-md text-body-md space-x-4">
+<div class="flex items-center space-x-1"><span class="material-symbols-outlined text-[18px]">person</span><span>Michael Chen</span></div>
+<div class="flex items-center space-x-1"><span class="material-symbols-outlined text-[18px]">schedule</span><span>45 min</span></div>
+</div>
+</div>
+</div>
+<!-- Appointment Item (In Progress) -->
+<div class="relative bg-surface rounded-3xl border border-outline-variant p-6 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary hover:bg-surface-container-low transition-all-custom animate-fade-in-up overflow-hidden" style="animation-delay: 0.3s;">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-primary"></div>
+<div class="flex-shrink-0 w-16 text-center">
+<div class="font-headline-md text-headline-md text-on-surface">15:30</div>
+<div class="font-label-md text-label-md text-secondary uppercase">PM</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Limpeza Pós-Mudança</h4>
+<span class="inline-flex items-center px-4 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary-container border border-primary-fixed-dim">Em Andamento</span>
+</div>
+<div class="flex items-center text-secondary font-body-md text-body-md space-x-4">
+<div class="flex items-center space-x-1"><span class="material-symbols-outlined text-[18px]">person</span><span>David Smith</span></div>
+<div class="flex items-center space-x-1"><span class="material-symbols-outlined text-[18px]">schedule</span><span>3 hrs</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Customer Details Panel Component -->
+<div class="lg:col-span-1">
+<div class="sticky top-6 bg-surface/90 backdrop-blur-sm border border-outline-variant rounded-3xl p-8 shadow-sm animate-slide-in-right overflow-y-auto max-h-[calc(100vh-8rem)]">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Detalhes do Cliente</h3>
+<div class="flex space-x-2">
+<button class="p-2 text-secondary hover:text-primary transition-colors bg-surface-container rounded-full"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-secondary hover:text-error transition-colors bg-surface-container rounded-full"><span class="material-symbols-outlined text-[20px]">close</span></button>
+</div>
+</div>
+<div class="flex flex-col items-center text-center mb-8">
+<div class="w-24 h-24 rounded-3xl bg-primary-container text-primary flex items-center justify-center font-display text-4xl mb-4 border-2 border-surface">SJ</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Sarah Jenkins</h4>
+<p class="text-secondary font-body-md text-body-md">Cliente desde Ago 2023</p>
+<span class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface-variant uppercase tracking-wider">Membro VIP</span>
+</div>
+<hr class="border-outline-variant mb-8"/>
+<div class="space-y-6 mb-8">
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-secondary mt-1">mail</span>
+<div><p class="font-label-md text-label-md text-secondary">E-mail</p><p class="font-body-md text-body-md text-on-surface">sarah.j@example.com</p></div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-secondary mt-1">call</span>
+<div><p class="font-label-md text-label-md text-secondary">Telefone</p><p class="font-body-md text-body-md text-on-surface">(555) 123-4567</p></div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-secondary mt-1">location_on</span>
+<div><p class="font-label-md text-label-md text-secondary">Endereço</p><p class="font-body-md text-body-md text-on-surface">Rua Maple, 123<br/>Springfield, IL 62704</p></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-5 mb-8">
+<h5 class="font-label-md text-label-md text-on-surface mb-2">Notas Internas</h5>
+<p class="font-body-md text-body-md text-secondary italic">"Prefere agendamentos matutinos. Alérgica a soluções de limpeza padrão, use apenas opções ecológicas."</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-surface border border-outline-variant text-on-surface font-label-md text-label-md py-3 px-4 rounded-2xl hover:bg-surface-container-low transition-colors">Histórico</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-4 rounded-2xl hover:bg-surface-tint transition-colors">Mensagem</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Nav Component -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-secondary w-16 py-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-[10px] mt-1">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold w-16 py-2" href="#">
+<span class="material-symbols-outlined fill">event_note</span>
+<span class="font-label-md text-[10px] mt-1">Agenda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary w-16 py-2" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-[10px] mt-1">Histórico</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary w-16 py-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-[10px] mt-1">Perfil</span>
+</a>
+</nav>
+</body></html>
